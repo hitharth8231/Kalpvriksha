@@ -1,0 +1,45 @@
+int downToZero(int n) {
+
+    static int dist[1000001];
+    static int queue[1000001];
+    static int initialized = 0;
+
+    if (!initialized) {
+
+        for (int i = 0; i <= 1000000; i++) {
+            dist[i] = -1;
+        }
+
+        int front = 0;
+        int rear = 0;
+
+        queue[rear++] = 0;
+        dist[0] = 0;
+
+        while (front < rear) {
+
+            int curr = queue[front++];
+
+            if (curr + 1 <= 1000000 && dist[curr + 1] == -1) {
+                dist[curr + 1] = dist[curr] + 1;
+                queue[rear++] = curr + 1;
+            }
+
+            for (int i = 2; i <= curr && curr * i <= 1000000; i++) {
+
+                int next = curr * i;
+
+                if (dist[next] == -1) {
+                    dist[next] = dist[curr] + 1;
+                    queue[rear++] = next;
+                }
+            }
+        }
+
+        initialized = 1;
+    }
+
+    return dist[n];
+}
+
+
